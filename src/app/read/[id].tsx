@@ -1,9 +1,9 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, Platform, Pressable, StyleSheet, View } from 'react-native';
-import Pdf from 'react-native-pdf';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { PdfView } from '@/components/pdf-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { useReadingSession } from '@/hooks/use-reading-session';
@@ -75,7 +75,7 @@ export default function Reader() {
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.background }}>
-      <Pdf
+      <PdfView
         source={{ uri: record.uri }}
         page={initialPage}
         enablePaging

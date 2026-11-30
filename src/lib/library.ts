@@ -46,13 +46,14 @@ export function coverUrl(book: Book) {
 // ---- Downloads ------------------------------------------------------
 // Files live in the app's document directory (not cache) so the OS won't purge them.
 
-const booksDir = new Directory(Paths.document, 'books');
+// Created on first use, not at import: the web/server build also loads this module.
+const booksDir = () => new Directory(Paths.document, 'books');
 const DOWNLOADS_KEY = 'downloads:v1';
 
 type DownloadRecord = { bookId: string; updatedAt: string; uri: string };
 
 export function bookFile(book: Pick<Book, 'id' | 'format'>) {
-  return new File(booksDir, `${book.id}.${book.format}`);
+  return new File(booksDir(), `${book.id}.${book.format}`);
 }
 
 async function readDownloads(): Promise<Record<string, DownloadRecord>> {
@@ -69,7 +70,8 @@ export async function downloadBook(book: Book) {
   const { data, error } = await supabase.storage.from('books').createSignedUrl(book.file_path, 60 * 10);
   if (error || !data) throw error ?? new Error('Could not get download link');
 
-  if (!booksDir.exists) booksDir.create({ intermediates: true });
+  const dir = booksDir();
+  if (!dir.exists) dir.create({ intermediates: true });
   const target = bookFile(book);
   if (target.exists) target.delete();
   const file = await File.downloadFileAsync(data.signedUrl, target);
