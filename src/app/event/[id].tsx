@@ -36,9 +36,10 @@ export default function EventScreen() {
   const ended = hasEnded(event);
   const joinable = isJoinable(event);
   const live = isLive(event);
-  const service = meetingService(event.meeting_url);
+  const service = event.audio_room ? 'Godly Brains audio room' : meetingService(event.meeting_url);
 
   function join() {
+    if (event?.audio_room) return router.push({ pathname: '/room/[id]', params: { id: event.id } });
     if (!event?.meeting_url) return;
     Linking.openURL(event.meeting_url).catch(() => Alert.alert('Could not open the meeting link.'));
   }
@@ -92,8 +93,8 @@ export default function EventScreen() {
         </View>
 
         {/* Join */}
-        {event.meeting_url && !event.cancelled && !ended && (
-          <Button title={joinable ? `Join on ${service}` : `Join on ${service} (opens soon)`} onPress={joinable ? join : () => Alert.alert('Not open yet', 'You can join from 15 minutes before the event starts.')} variant={joinable ? 'primary' : 'outline'} />
+        {(event.meeting_url || event.audio_room) && !event.cancelled && !ended && (
+          <Button title={event.audio_room ? (joinable ? '🎙️  Join audio room' : '🎙️  Audio room (opens soon)') : joinable ? `Join on ${service}` : `Join on ${service} (opens soon)`} onPress={joinable ? join : () => Alert.alert('Not open yet', 'You can join from 15 minutes before the event starts.')} variant={joinable ? 'primary' : 'outline'} />
         )}
 
         {/* RSVP */}

@@ -19,6 +19,8 @@ export type EventItem = {
   going_count: number;
   maybe_count: number;
   my_status: RsvpStatus | null;
+  audio_room: boolean;
+  created_by: string | null;
 };
 
 export function useEvents(upcoming = true) {
@@ -69,7 +71,7 @@ export function useRsvp(userId: string | undefined) {
 
 /** Can people join right now? Opens 15 minutes before start until the end. */
 export function isJoinable(e: EventItem, now = Date.now()) {
-  return !!e.meeting_url && !e.cancelled && now >= Date.parse(e.starts_at) - 15 * 60_000 && now <= Date.parse(e.ends_at);
+  return (!!e.meeting_url || e.audio_room) && !e.cancelled && now >= Date.parse(e.starts_at) - 15 * 60_000 && now <= Date.parse(e.ends_at);
 }
 
 export function hasEnded(e: EventItem, now = Date.now()) {

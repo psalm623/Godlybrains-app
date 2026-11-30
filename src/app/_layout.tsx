@@ -66,6 +66,7 @@ function RootNavigator() {
         <Stack.Screen name="events" options={{ headerShown: true, title: 'Events' }} />
         <Stack.Screen name="event/[id]" options={{ headerShown: true, title: '' }} />
         <Stack.Screen name="admin/event-edit" options={{ headerShown: true, presentation: 'modal' }} />
+        <Stack.Screen name="room/[id]" options={{ headerShown: false, gestureEnabled: false }} />
         <Stack.Screen name="board/[id]" options={{ headerShown: true, title: '' }} />
         <Stack.Screen name="thread/[id]" options={{ headerShown: true, title: '' }} />
         <Stack.Screen name="thread-new" options={{ headerShown: true, title: 'New thread', presentation: 'modal' }} />

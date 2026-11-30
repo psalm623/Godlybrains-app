@@ -45,6 +45,7 @@ export default function EditEvent() {
   const [end, setEnd] = useState(existing ? localTime(existing.ends_at) : '19:30');
   const [mode, setMode] = useState<EventItem['mode']>(existing?.mode ?? 'online');
   const [url, setUrl] = useState(existing?.meeting_url ?? '');
+  const [audioRoom, setAudioRoom] = useState(existing?.audio_room ?? true);
   const [location, setLocation] = useState(existing?.location ?? '');
   const [bookId, setBookId] = useState<string | null>(existing?.book_id ?? null);
   const [chapterOnly, setChapterOnly] = useState(existing ? !!existing.chapter_id : !isAdmin);
@@ -63,7 +64,8 @@ export default function EditEvent() {
     let endsAt = toIso(date, end);
     if (!startsAt || !endsAt) return Alert.alert('Check the date and times.');
     if (endsAt <= startsAt) endsAt = new Date(Date.parse(endsAt) + 864e5).toISOString(); // ends after midnight
-    if (mode !== 'in_person' && !/^https:\/\//i.test(url.trim())) return Alert.alert('Add the meeting link (starting with https://).');
+    if (mode !== 'in_person' && !audioRoom && !/^https:\/\//i.test(url.trim()))
+      return Alert.alert('Add the meeting link (starting with https://), or use the in-app audio room.');
     if (mode !== 'online' && !location.trim()) return Alert.alert('Add where the event is happening.');
 
     setBusy(true);
@@ -73,7 +75,8 @@ export default function EditEvent() {
       starts_at: startsAt,
       ends_at: endsAt,
       mode,
-      meeting_url: mode === 'in_person' ? null : url.trim(),
+      meeting_url: mode === 'in_person' || audioRoom ? null : url.trim(),
+      audio_room: mode !== 'in_person' && audioRoom,
       location: mode === 'online' ? null : location.trim(),
       book_id: bookId,
       chapter_id: chapterOnly ? profile?.chapter_id : null,
@@ -138,6 +141,17 @@ export default function EditEvent() {
           ))}
         </View>
         {mode !== 'in_person' && (
+          <View style={styles.toggle}>
+            <View style={{ flex: 1 }}>
+              <ThemedText type="small">🎙️ In-app audio room</ThemedText>
+              <ThemedText type="small" themeColor="textSecondary" style={{ fontSize: 12 }}>
+                Members join a live audio room inside Godly Brains. Off = use an external link.
+              </ThemedText>
+            </View>
+            <Switch value={audioRoom} onValueChange={setAudioRoom} trackColor={{ true: theme.primary }} />
+          </View>
+        )}
+        {mode !== 'in_person' && !audioRoom && (
           <Field value={url} onChangeText={setUrl} placeholder="Meeting link: Google Meet, Zoom or YouTube" autoCapitalize="none" keyboardType="url" />
         )}
         {mode !== 'online' && <Field value={location} onChangeText={setLocation} placeholder="Venue, e.g. Chapel Hall, Room 2" />}

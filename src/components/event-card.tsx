@@ -11,12 +11,13 @@ export function EventCard({ event }: { event: EventItem }) {
   const theme = useTheme();
   const start = new Date(event.starts_at);
   const live = isLive(event);
+  const online = event.audio_room ? 'Audio room in app' : meetingService(event.meeting_url);
   const where =
     event.mode === 'in_person'
       ? event.location
       : event.mode === 'hybrid'
-        ? `${meetingService(event.meeting_url)} & ${event.location}`
-        : meetingService(event.meeting_url);
+        ? `${online} & ${event.location}`
+        : online;
 
   return (
     <Pressable
