@@ -2,7 +2,7 @@ import { AudioSession, LiveKitRoom, useIsSpeaking, useLocalParticipant, useParti
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { ConnectionState, type Participant } from 'livekit-client';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Alert, FlatList, Linking, PermissionsAndroid, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/components/brand';
@@ -102,6 +102,22 @@ function Room({ eventId, isHost }: { eventId: string; isHost: boolean }) {
   const hands = participants.filter(handUp).length;
 
   async function toggleMic() {
+    // Android doesn't prompt on its own when WebRTC opens the mic; ask first.
+    if (!isMicrophoneEnabled && Platform.OS === 'android') {
+      const result = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.RECORD_AUDIO, {
+        title: 'Use your microphone?',
+        message: 'Godly Brains needs the microphone so others in the room can hear you.',
+        buttonPositive: 'Allow',
+        buttonNegative: 'Not now',
+      });
+      if (result !== PermissionsAndroid.RESULTS.GRANTED) {
+        Alert.alert('Microphone is off', 'You can still listen. To speak, allow the microphone in your phone settings.', [
+          { text: 'OK', style: 'cancel' },
+          { text: 'Open settings', onPress: () => Linking.openSettings() },
+        ]);
+        return;
+      }
+    }
     try {
       await localParticipant.setMicrophoneEnabled(!isMicrophoneEnabled);
       if (!isMicrophoneEnabled && myHand) await localParticipant.setAttributes({ hand: '' });
@@ -155,7 +171,15 @@ function Room({ eventId, isHost }: { eventId: string; isHost: boolean }) {
         contentContainerStyle={styles.grid}
         columnWrapperStyle={{ gap: 12 }}
         renderItem={({ item }) => (
-          <Speaker participant={item} isMe={item.identity === localParticipant.identity} onLongPress={() => manage(item)} />
+          <Speaker
+            participant={item}
+            isMe={item.identity === localParticipant.identity}
+            // Pass live state as props: participant objects mutate in place, so the tile
+            // wouldn't otherwise re-render when a hand goes up or the mic toggles.
+            hand={handUp(item)}
+            muted={!item.isMicrophoneEnabled}
+            onLongPress={() => manage(item)}
+          />
         )}
       />
 
@@ -179,10 +203,21 @@ function Room({ eventId, isHost }: { eventId: string; isHost: boolean }) {
   );
 }
 
-function Speaker({ participant, isMe, onLongPress }: { participant: Participant; isMe: boolean; onLongPress: () => void }) {
+function Speaker({
+  participant,
+  isMe,
+  hand,
+  muted,
+  onLongPress,
+}: {
+  participant: Participant;
+  isMe: boolean;
+  hand: boolean;
+  muted: boolean;
+  onLongPress: () => void;
+}) {
   const theme = useTheme();
   const speaking = useIsSpeaking(participant);
-  const muted = !participant.isMicrophoneEnabled;
   return (
     <Pressable onLongPress={onLongPress} style={styles.speaker}>
       <View style={[styles.ring, { borderColor: speaking ? Brand.magenta : 'transparent' }]}>
@@ -192,7 +227,7 @@ function Speaker({ participant, isMe, onLongPress }: { participant: Participant;
             <ThemedText style={{ fontSize: 12 }}>🔇</ThemedText>
           </View>
         )}
-        {handUp(participant) && (
+        {hand && (
           <View style={[styles.handBadge, { backgroundColor: theme.background }]}>
             <ThemedText style={{ fontSize: 14 }}>✋</ThemedText>
           </View>
