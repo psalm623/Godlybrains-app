@@ -11,7 +11,12 @@ export type ThemedTextProps = TextProps & {
 export function ThemedText({ style, type = 'default', themeColor, ...rest }: ThemedTextProps) {
   const theme = useTheme();
 
-  return <Text style={[{ color: theme[themeColor ?? 'text'] }, styles[type], style]} {...rest} />;
+  return (
+    <Text
+      style={[{ color: theme[themeColor ?? 'text'] }, styles[type], type === 'linkPrimary' && { color: theme.primary, fontWeight: 600 }, style]}
+      {...rest}
+    />
+  );
 }
 
 const styles = StyleSheet.create({

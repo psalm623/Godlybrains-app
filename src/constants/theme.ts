@@ -7,20 +7,37 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
+/** Godly Brains brand colours, sampled from the logo. */
+export const Brand = {
+  magenta: '#A53694',
+  purple: '#61447C',
+  ink: '#2F2F2F', // tagline text
+} as const;
+
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    text: '#241A2B',
+    background: '#FCFAFD',
+    backgroundElement: '#F3ECF5',
+    backgroundSelected: '#E8DAEE',
+    textSecondary: '#6E6178',
+    primary: Brand.magenta,
+    secondary: Brand.purple,
+    onPrimary: '#FFFFFF',
+    primarySoft: '#F6E4F2', // tinted surfaces, selected chips
+    danger: '#C62D3A',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    text: '#F7F1F9',
+    background: '#151018',
+    backgroundElement: '#221A27',
+    backgroundSelected: '#33263B',
+    textSecondary: '#B9ADC2',
+    primary: '#D267C0', // lifted for contrast on dark backgrounds
+    secondary: '#A487C4',
+    onPrimary: '#FFFFFF',
+    primarySoft: '#3A2140',
+    danger: '#FF6B76',
   },
 } as const;
 
