@@ -1,4 +1,4 @@
-import { AudioSession, LiveKitRoom, useIsSpeaking, useLocalParticipant, useParticipants, useConnectionState } from '@livekit/react-native';
+import { AndroidAudioTypePresets, AudioSession, LiveKitRoom, useIsSpeaking, useLocalParticipant, useParticipants, useConnectionState } from '@livekit/react-native';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { ConnectionState, type Participant } from 'livekit-client';
 import { useEffect, useState } from 'react';
@@ -19,10 +19,27 @@ export default function AudioRoomScreen() {
   const { data: event } = useEvent(id);
   const [access, setAccess] = useState<RoomAccess | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [audioReady, setAudioReady] = useState(false);
 
   useEffect(() => {
     let active = true;
-    AudioSession.startAudioSession();
+    // Audio must be configured and the session started *before* connecting, or LiveKit
+    // may not route remote audio. Prefer the loudspeaker: this is a group room, not a call.
+    (async () => {
+      try {
+        await AudioSession.configureAudio({
+          android: {
+            preferredOutputList: ['bluetooth', 'headset', 'speaker', 'earpiece'],
+            audioTypeOptions: AndroidAudioTypePresets.communication,
+          },
+          ios: { defaultOutput: 'speaker' },
+        });
+        await AudioSession.startAudioSession();
+      } catch (e) {
+        console.warn('Audio session setup failed', e);
+      }
+      if (active) setAudioReady(true);
+    })();
     getRoomAccess(id)
       .then((a) => active && setAccess(a))
       .catch((e: Error) => active && setError(e.message));
@@ -57,7 +74,7 @@ export default function AudioRoomScreen() {
             </ThemedText>
             <Button variant="outline" title="Back to event" onPress={() => router.back()} />
           </View>
-        ) : !access ? (
+        ) : !access || !audioReady ? (
           <View style={styles.center}>
             <ActivityIndicator />
             <ThemedText themeColor="textSecondary">Opening the room…</ThemedText>
@@ -94,6 +111,18 @@ function Room({ eventId, isHost }: { eventId: string; isHost: boolean }) {
   const participants = useParticipants();
   const { localParticipant, isMicrophoneEnabled } = useLocalParticipant();
   const myHand = handUp(localParticipant);
+  const [onSpeaker, setOnSpeaker] = useState(true);
+
+  async function toggleOutput() {
+    const next = !onSpeaker;
+    try {
+      if (Platform.OS === 'ios') await AudioSession.selectAudioOutput(next ? 'force_speaker' : 'default');
+      else await AudioSession.selectAudioOutput(next ? 'speaker' : 'earpiece');
+      setOnSpeaker(next);
+    } catch {
+      Alert.alert('Couldn’t switch audio output');
+    }
+  }
 
   // Hosts first, then raised hands, then everyone else.
   const sorted = [...participants].sort(
@@ -186,6 +215,9 @@ function Room({ eventId, isHost }: { eventId: string; isHost: boolean }) {
       <View style={[styles.controls, { backgroundColor: theme.backgroundElement }]}>
         <Pressable onPress={toggleHand} style={[styles.round, { backgroundColor: myHand ? Brand.purple : theme.background }]}>
           <ThemedText style={{ fontSize: 24 }}>✋</ThemedText>
+        </Pressable>
+        <Pressable onPress={toggleOutput} style={[styles.round, { backgroundColor: theme.background }]}>
+          <ThemedText style={{ fontSize: 22 }}>{onSpeaker ? '🔊' : '📞'}</ThemedText>
         </Pressable>
         <Pressable
           onPress={toggleMic}

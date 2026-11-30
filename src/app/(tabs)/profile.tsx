@@ -69,6 +69,9 @@ export default function Profile() {
               <ThemedText type="smallBold" themeColor="textSecondary" style={{ letterSpacing: 1 }}>
                 LEADER TOOLS
               </ThemedText>
+              {profile?.role === 'admin' && (
+                <Button variant="secondary" title="📚  Manage books" onPress={() => router.push('/admin/books')} />
+              )}
               <Button variant="secondary" title="Manage devotionals" onPress={() => router.push('/admin/devotionals')} />
               <Button variant="secondary" title="📅  New event" onPress={() => router.push('/admin/event-edit')} />
               <Button variant="outline" title="Review reports" onPress={() => router.push('/admin/reports')} />

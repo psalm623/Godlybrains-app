@@ -73,6 +73,22 @@ Deno.serve(async (req) => {
     return json({ url: LK_URL, token: await at.toJwt(), room, isHost });
   }
 
+  // Host diagnostics: who is in the room and what each person is publishing.
+  if (action === 'inspect') {
+    if (!isHost) return json({ error: 'forbidden' }, 403);
+    const svc = new RoomServiceClient(LK_URL.replace(/^wss:/, 'https:'), LK_KEY, LK_SECRET);
+    const people = await svc.listParticipants(room).catch(() => []);
+    return json({
+      room,
+      participants: people.map((p) => ({
+        name: p.name,
+        state: p.state,
+        joinedAt: Number(p.joinedAt),
+        tracks: p.tracks.map((t) => ({ source: t.source, type: t.type, muted: t.muted })),
+      })),
+    });
+  }
+
   if (action === 'mute' || action === 'remove') {
     if (!isHost) return json({ error: 'forbidden' }, 403);
     if (!identity) return json({ error: 'missing identity' }, 400);
