@@ -148,7 +148,7 @@ export default function EditEvent() {
                 Members join a live audio room inside Godly Brains. Off = use an external link.
               </ThemedText>
             </View>
-            <Switch value={audioRoom} onValueChange={setAudioRoom} trackColor={{ true: theme.primary }} />
+            <Switch value={audioRoom} onValueChange={setAudioRoom} trackColor={{ true: theme.primary, false: theme.backgroundSelected }} thumbColor="#FFFFFF" />
           </View>
         )}
         {mode !== 'in_person' && !audioRoom && (
@@ -181,7 +181,7 @@ export default function EditEvent() {
                 Off = every chapter can see and join.
               </ThemedText>
             </View>
-            <Switch value={chapterOnly} onValueChange={setChapterOnly} trackColor={{ true: theme.primary }} />
+            <Switch value={chapterOnly} onValueChange={setChapterOnly} trackColor={{ true: theme.primary, false: theme.backgroundSelected }} thumbColor="#FFFFFF" />
           </View>
         )}
 

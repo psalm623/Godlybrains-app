@@ -108,7 +108,12 @@ export default function EditDevotional() {
                 Off = every chapter sees it. A chapter devotional replaces the global one for that day.
               </ThemedText>
             </View>
-            <Switch value={chapterOnly} onValueChange={setChapterOnly} />
+            <Switch
+              value={chapterOnly}
+              onValueChange={setChapterOnly}
+              trackColor={{ true: '#A53694', false: '#E8DAEE' }}
+              thumbColor="#FFFFFF"
+            />
           </View>
         )}
 

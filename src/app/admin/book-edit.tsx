@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 
 import { Button, Field } from '@/components/form';
@@ -30,7 +30,12 @@ export default function EditBook() {
   const [published, setPublished] = useState(existing?.is_published ?? true);
   const [busy, setBusy] = useState<string | null>(null);
 
+  const picking = useRef(false);
+
   async function choose(kind: 'pdf' | 'image') {
+    // Android allows one picker at a time; ignore extra taps while one is open.
+    if (picking.current) return;
+    picking.current = true;
     try {
       const f = await pickFile(kind);
       if (!f) return;
@@ -41,6 +46,8 @@ export default function EditBook() {
       } else setCover(f);
     } catch (e) {
       Alert.alert('Couldn’t use that file', e instanceof Error ? e.message : undefined);
+    } finally {
+      picking.current = false;
     }
   }
 
@@ -125,10 +132,10 @@ export default function EditBook() {
 
         <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
           <Row title="Published" subtitle={published ? 'Members can see and download it.' : 'Draft: only admins can see it.'}>
-            <Switch value={published} onValueChange={setPublished} trackColor={{ true: theme.primary }} />
+            <Switch value={published} onValueChange={setPublished} trackColor={{ true: theme.primary, false: theme.backgroundSelected }} thumbColor="#FFFFFF" />
           </Row>
           <Row title="All chapters" subtitle={allChapters ? 'Every chapter can read it.' : 'Only the chapters chosen below.'}>
-            <Switch value={allChapters} onValueChange={setAllChapters} trackColor={{ true: theme.primary }} />
+            <Switch value={allChapters} onValueChange={setAllChapters} trackColor={{ true: theme.primary, false: theme.backgroundSelected }} thumbColor="#FFFFFF" />
           </Row>
           {!allChapters && (
             <View style={styles.chips}>

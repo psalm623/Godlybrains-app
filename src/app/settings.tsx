@@ -93,7 +93,7 @@ export default function Settings() {
             <Switch
               value={reminder.enabled}
               onValueChange={(v) => updateReminder({ ...reminder, enabled: v })}
-              trackColor={{ true: theme.primary }}
+              trackColor={{ true: theme.primary, false: theme.backgroundSelected }} thumbColor="#FFFFFF"
             />
           </Row>
           {reminder.enabled && (
@@ -107,16 +107,16 @@ export default function Settings() {
 
         <Section title="NOTIFY ME ABOUT">
           <Row title="Today’s devotional" subtitle="Each morning at 7 AM.">
-            <Switch value={prefs.devotional} onValueChange={(v) => togglePref('devotional', v)} trackColor={{ true: theme.primary }} />
+            <Switch value={prefs.devotional} onValueChange={(v) => togglePref('devotional', v)} trackColor={{ true: theme.primary, false: theme.backgroundSelected }} thumbColor="#FFFFFF" />
           </Row>
           <Row title="Replies" subtitle="When someone replies in a thread you’ve posted in.">
-            <Switch value={prefs.replies} onValueChange={(v) => togglePref('replies', v)} trackColor={{ true: theme.primary }} />
+            <Switch value={prefs.replies} onValueChange={(v) => togglePref('replies', v)} trackColor={{ true: theme.primary, false: theme.backgroundSelected }} thumbColor="#FFFFFF" />
           </Row>
           <Row title="Events" subtitle="New events, and a reminder an hour before ones you’re going to.">
-            <Switch value={prefs.events} onValueChange={(v) => togglePref('events', v)} trackColor={{ true: theme.primary }} />
+            <Switch value={prefs.events} onValueChange={(v) => togglePref('events', v)} trackColor={{ true: theme.primary, false: theme.backgroundSelected }} thumbColor="#FFFFFF" />
           </Row>
           <Row title="Chapter announcements" subtitle="New threads from your chapter leaders.">
-            <Switch value={prefs.chapter} onValueChange={(v) => togglePref('chapter', v)} trackColor={{ true: theme.primary }} />
+            <Switch value={prefs.chapter} onValueChange={(v) => togglePref('chapter', v)} trackColor={{ true: theme.primary, false: theme.backgroundSelected }} thumbColor="#FFFFFF" />
           </Row>
         </Section>
 

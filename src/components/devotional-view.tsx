@@ -151,7 +151,7 @@ function Reflections({ devotional }: { devotional: Devotional }) {
             {isPrivate ? 'Only you will see this.' : 'Shared with your chapter.'}
           </ThemedText>
         </View>
-        <Switch value={isPrivate} onValueChange={setPrivate} />
+        <Switch value={isPrivate} onValueChange={setPrivate} trackColor={{ true: theme.primary, false: theme.backgroundSelected }} thumbColor="#FFFFFF" />
       </View>
       <Button title="Save reflection" onPress={submit} busy={busy} />
 
