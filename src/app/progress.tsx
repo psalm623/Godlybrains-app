@@ -33,7 +33,7 @@ export default function ProgressScreen() {
 
   return (
     <ThemedView style={{ flex: 1 }}>
-      <SafeAreaView edges={['top']} style={{ flex: 1 }}>
+      <SafeAreaView edges={[]} style={{ flex: 1 }}>
         <ScrollView
           contentContainerStyle={styles.content}
           refreshControl={<RefreshControl refreshing={stats.isRefetching} onRefresh={refresh} />}>
