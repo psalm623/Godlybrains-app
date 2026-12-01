@@ -11,8 +11,8 @@ import { useEvents } from '@/lib/events';
 import { timeAgo, useBoards, type Board } from '@/lib/forums';
 
 const SECTIONS: { kind: Board['kind']; title: string }[] = [
-  { kind: 'chapter', title: 'YOUR CHAPTER' },
-  { kind: 'general', title: 'EVERYONE' },
+  { kind: 'general', title: '🌍 ALL CHAPTERS · EVERYONE CAN JOIN' },
+  { kind: 'chapter', title: 'YOUR CHAPTER ONLY' },
   { kind: 'book', title: 'BOOK DISCUSSIONS' },
 ];
 
@@ -75,6 +75,8 @@ export default function Community() {
 
 function BoardRow({ board }: { board: Board }) {
   const theme = useTheme();
+  const featured = board.kind === 'general' && board.name === 'Godly Brains Open Forum';
+  const ink = featured ? { color: theme.onSecondary } : undefined;
   return (
     <Link href={{ pathname: '/board/[id]', params: { id: board.id } }} asChild>
       <Pressable
@@ -82,20 +84,21 @@ function BoardRow({ board }: { board: Board }) {
           styles.row,
           { backgroundColor: board.kind === 'chapter' ? theme.primarySoft : theme.backgroundElement },
           board.kind === 'chapter' && { borderLeftWidth: 4, borderLeftColor: theme.primary },
+          featured && { backgroundColor: theme.secondary, paddingVertical: 18 },
         ])}>
         <View style={{ flex: 1, gap: 2 }}>
-          <ThemedText type="smallBold">
-            {board.kind === 'chapter' ? '🔒 ' : board.kind === 'book' ? '📖 ' : '💬 '}
+          <ThemedText type="smallBold" style={ink}>
+            {featured ? '🌍 ' : board.kind === 'chapter' ? '🔒 ' : board.kind === 'book' ? '📖 ' : '💬 '}
             {board.name}
           </ThemedText>
           {board.description && (
-            <ThemedText type="small" themeColor="textSecondary" numberOfLines={2}>
+            <ThemedText type="small" themeColor="textSecondary" numberOfLines={2} style={featured ? { color: theme.primary } : undefined}>
               {board.description}
             </ThemedText>
           )}
         </View>
         <View style={{ alignItems: 'flex-end' }}>
-          <ThemedText type="small" themeColor="textSecondary">
+          <ThemedText type="small" themeColor="textSecondary" style={ink}>
             {board.thread_count} {board.thread_count === 1 ? 'thread' : 'threads'}
           </ThemedText>
           {board.last_activity && (

@@ -81,7 +81,7 @@ export default function Settings() {
       <ScrollView contentContainerStyle={styles.content}>
         {permission === false && (
           <Pressable onPress={() => Linking.openSettings()} style={[styles.banner, { backgroundColor: theme.primarySoft }]}>
-            <ThemedText type="smallBold" style={{ color: theme.primary }}>
+            <ThemedText type="smallBold" style={{ color: theme.accent }}>
               Notifications are turned off
             </ThemedText>
             <ThemedText type="small">Tap to open your phone settings and allow them for Godly Brains.</ThemedText>
@@ -161,7 +161,7 @@ function TimeButton({ text, onPress }: { text: string; onPress: () => void }) {
   const theme = useTheme();
   return (
     <Pressable onPress={onPress} hitSlop={6} style={[styles.timeBtn, { borderColor: theme.primary }]}>
-      <ThemedText type="smallBold" style={{ color: theme.primary }}>
+      <ThemedText type="smallBold" style={{ color: theme.accent }}>
         {text}
       </ThemedText>
     </Pressable>

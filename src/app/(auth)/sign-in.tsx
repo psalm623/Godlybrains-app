@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, StyleSheet, View, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BrandBar, Logo } from '@/components/brand';
@@ -38,7 +38,11 @@ export default function SignIn() {
   return (
     <ThemedView style={{ flex: 1 }}>
       <SafeAreaView style={{ flex: 1 }}>
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.container}>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
+        <ScrollView
+          contentContainerStyle={[styles.container, { flexGrow: 1 }]}
+          keyboardShouldPersistTaps="handled"
+          automaticallyAdjustKeyboardInsets>
           <View style={styles.hero}>
             <Logo width={230} />
           </View>
@@ -78,6 +82,7 @@ export default function SignIn() {
               onPress={() => setMode(mode === 'sign-in' ? 'sign-up' : 'sign-in')}
             />
           </View>
+        </ScrollView>
         </KeyboardAvoidingView>
       </SafeAreaView>
     </ThemedView>
@@ -85,7 +90,7 @@ export default function SignIn() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', padding: 24, gap: 8 },
+  container: { justifyContent: 'center', padding: 24, gap: 8 },
   hero: { alignItems: 'center', marginBottom: 20 },
   heading: { fontSize: 28, lineHeight: 34, fontWeight: 800, textAlign: 'center' },
   form: { gap: 12, marginTop: 24 },

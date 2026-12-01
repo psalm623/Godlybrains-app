@@ -39,13 +39,13 @@ export default function Library() {
             <View style={{ gap: 16, marginBottom: 8 }}>
               <ScreenTitle title="Library" subtitle="Download books to read anywhere, even offline." />
               <Link href="/resources" asChild>
-                <Pressable style={[styles.resource, { backgroundColor: theme.primarySoft, borderColor: theme.primary }]}>
+                <Pressable style={StyleSheet.flatten([styles.resource, { backgroundColor: theme.primarySoft, borderColor: theme.primary }])}>
                   <ThemedText style={{ fontSize: 22 }}>🛒</ThemedText>
                   <View style={{ flex: 1 }}>
                     <ThemedText type="smallBold">Godly Brains Resource Centre</ThemedText>
                     <ThemedText type="small" themeColor="textSecondary">Browse our books and order copies</ThemedText>
                   </View>
-                  <ThemedText style={{ color: theme.primary, fontSize: 22 }}>›</ThemedText>
+                  <ThemedText style={{ color: theme.accent, fontSize: 22 }}>›</ThemedText>
                 </Pressable>
               </Link>
               {continueReading && (

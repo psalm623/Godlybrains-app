@@ -12,6 +12,7 @@ import { flushReadingSync } from '@/lib/reading-sync';
 import { AuthProvider, useAuth } from '@/providers/auth-provider';
 
 SplashScreen.preventAutoHideAsync();
+import { useTheme } from '@/hooks/use-theme';
 
 function RootNavigator() {
   const { session, profile, loading } = useAuth();
@@ -34,6 +35,7 @@ function RootNavigator() {
   }, [userId]);
 
   const signedIn = !!session;
+  const theme = useTheme();
   const hasChapter = !!profile?.chapter_id;
   const ready = !loading && signedIn && hasChapter;
 
@@ -46,7 +48,16 @@ function RootNavigator() {
   if (loading) return null;
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
+    <Stack
+      screenOptions={{
+        headerShown: false,
+        // Header blends into the page, so content scrolling under it doesn't look cut off.
+        headerStyle: { backgroundColor: theme.background },
+        headerShadowVisible: false,
+        headerTintColor: theme.accent,
+        headerTitleStyle: { color: theme.text, fontWeight: '700' },
+        contentStyle: { backgroundColor: theme.background },
+      }}>
       <Stack.Protected guard={!signedIn}>
         <Stack.Screen name="(auth)" />
       </Stack.Protected>

@@ -28,7 +28,7 @@ export function Logo({ width = 220, tagline = true }: { width?: number; tagline?
             lineHeight: Math.max(10, width * 0.11),
             fontStyle: 'italic',
             fontWeight: 600,
-            color: dark ? '#E9DDF5' : Brand.mark,
+            color: dark ? Brand.blush : Brand.mark,
           }}>
           Molding lives, making global impact
         </ThemedText>
@@ -77,10 +77,9 @@ export function Avatar({ name, size = 72 }: { name?: string | null; size?: numbe
   return (
     <View style={[styles.avatar, { width: size, height: size, borderRadius: size / 2 }]}>
       <View style={[StyleSheet.absoluteFill, { flexDirection: 'row' }]}>
-        <View style={{ flex: 1, backgroundColor: Brand.magenta }} />
         <View style={{ flex: 1, backgroundColor: Brand.purple }} />
       </View>
-      <ThemedText style={{ color: '#fff', fontWeight: 800, fontSize: size * 0.36, lineHeight: size * 0.44 }}>
+      <ThemedText style={{ color: Brand.magenta, fontWeight: 800, fontSize: size * 0.36, lineHeight: size * 0.44 }}>
         {initials}
       </ThemedText>
     </View>
@@ -91,3 +90,27 @@ const styles = StyleSheet.create({
   bar: { flexDirection: 'row', overflow: 'hidden' },
   avatar: { overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
 });
+
+/**
+ * Brand identifier (guidelines §05): four rounded "pill" segments from the GB monogram.
+ * Use as decoration on Royal Purple surfaces, never on top of the logo.
+ */
+export function BrandShapes({ size = 120, color = Brand.lilac, opacity = 1, style }: { size?: number; color?: string; opacity?: number; style?: ViewStyle }) {
+  const gap = size * 0.03;
+  const w = (size - gap) / 2;
+  const h = w * 0.68;
+  const r = h / 2;
+  const seg = (radii: ViewStyle) => <View style={[{ width: w, height: h, backgroundColor: color }, radii]} />;
+  return (
+    <View pointerEvents="none" style={[{ width: size, gap, opacity }, style]}>
+      <View style={{ flexDirection: 'row', gap }}>
+        {seg({ borderTopLeftRadius: r, borderBottomLeftRadius: r })}
+        {seg({ borderTopRightRadius: r, borderBottomRightRadius: r })}
+      </View>
+      <View style={{ flexDirection: 'row', gap }}>
+        {seg({ borderTopRightRadius: r, borderBottomRightRadius: r })}
+        {seg({ borderTopRightRadius: r, borderBottomRightRadius: r })}
+      </View>
+    </View>
+  );
+}

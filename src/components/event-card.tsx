@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
   dateBlock: { width: 56, borderRadius: 12, overflow: 'hidden' },
   dateTop: { alignItems: 'center', paddingVertical: 3 },
   dateBottom: { alignItems: 'center', paddingVertical: 4 },
-  month: { color: '#fff', fontSize: 11, lineHeight: 14, fontWeight: 800, letterSpacing: 1 },
+  month: { color: Brand.purple, fontSize: 11, lineHeight: 14, fontWeight: 800, letterSpacing: 1 },
   day: { color: '#fff', fontSize: 22, lineHeight: 28, fontWeight: 800 },
   live: { borderRadius: 4, paddingHorizontal: 6, paddingVertical: 1 },
   liveText: { color: '#fff', fontSize: 10, lineHeight: 14, fontWeight: 800, letterSpacing: 1 },

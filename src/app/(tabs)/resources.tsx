@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
 
-import { ScreenTitle } from '@/components/brand';
+import { ScreenTitle, BrandShapes } from '@/components/brand';
 import { Button } from '@/components/form';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -39,10 +39,8 @@ export default function ResourceCentre() {
             )}
           </View>
           <View style={styles.banner}>
-            <View style={[StyleSheet.absoluteFill, { flexDirection: 'row' }]}>
-              <View style={{ flex: 1, backgroundColor: Brand.magenta }} />
-              <View style={{ flex: 1.6, backgroundColor: Brand.purple }} />
-            </View>
+            <View style={[StyleSheet.absoluteFill, { backgroundColor: Brand.purple }]} />
+            <BrandShapes size={150} opacity={0.14} style={{ position: 'absolute', right: -30, top: -24 }} />
             <View style={{ padding: 20, gap: 8 }}>
               <ThemedText type="smallBold" style={{ color: '#fff', letterSpacing: 1.5, fontSize: 12 }}>
                 ✦ GODLY BRAINS BOOKHUB
@@ -109,7 +107,7 @@ function ResourceRow({ book, isAdmin }: { book: ResourceBook; isAdmin: boolean }
           </ThemedText>
         )}
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 6 }}>
-          {book.price && <ThemedText type="smallBold" style={{ color: theme.primary }}>{book.price}</ThemedText>}
+          {book.price && <ThemedText type="smallBold" style={{ color: theme.accent }}>{book.price}</ThemedText>}
           {!book.is_published && <ThemedText type="small" themeColor="textSecondary">Hidden</ThemedText>}
           <View style={{ flex: 1 }} />
           <Pressable onPress={() => openOrderLink(book.order_url)} hitSlop={6} style={[styles.order, { backgroundColor: theme.primary }]}>

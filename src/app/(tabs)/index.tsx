@@ -4,11 +4,11 @@ import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-n
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BookCover } from '@/components/book-cover';
-import { BrandBar, Logo } from '@/components/brand';
+import { BrandBar, Logo, BrandShapes } from '@/components/brand';
 import { EventCard } from '@/components/event-card';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Brand } from '@/constants/theme';
+import { Brand, Serif } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { usePastDevotionals } from '@/lib/devotionals';
 import { useEvents } from '@/lib/events';
@@ -49,7 +49,7 @@ export default function Home() {
           {/* Hero */}
           <View style={styles.hero}>
             <View style={{ flex: 1, gap: 4 }}>
-              <ThemedText type="small" style={{ color: theme.primary, fontWeight: 700, letterSpacing: 1 }}>
+              <ThemedText type="small" style={{ color: theme.accent, fontWeight: 700, letterSpacing: 1 }}>
                 {greeting.toUpperCase()}
               </ThemedText>
               <ThemedText type="subtitle" style={styles.heroName}>
@@ -65,10 +65,8 @@ export default function Home() {
             disabled={!today}
             onPress={() => today && router.push({ pathname: '/devotional/[id]', params: { id: today.id } })}
             style={({ pressed }) => [styles.word, { transform: [{ scale: pressed ? 0.99 : 1 }] }]}>
-            <View style={[StyleSheet.absoluteFill, { flexDirection: 'row' }]}>
-              <View style={{ flex: 1, backgroundColor: Brand.magenta }} />
-              <View style={{ flex: 1.6, backgroundColor: Brand.purple }} />
-            </View>
+            <View style={[StyleSheet.absoluteFill, { backgroundColor: Brand.purple }]} />
+            <BrandShapes size={150} opacity={0.14} style={{ position: 'absolute', right: -30, top: -24 }} />
             <View style={styles.wordInner}>
               <ThemedText type="smallBold" style={styles.wordEyebrow}>
                 ✦ WORD FOR TODAY
@@ -156,7 +154,7 @@ export default function Home() {
                     />
                   </View>
                 </View>
-                <ThemedText style={{ color: theme.primary, fontSize: 22 }}>›</ThemedText>
+                <ThemedText style={{ color: theme.accent, fontSize: 22 }}>›</ThemedText>
               </Pressable>
             </Section>
           )}
@@ -179,9 +177,9 @@ export default function Home() {
               <ThemedText style={[styles.tagline, { color: theme.secondary }]}>Molding lives, making global impact…</ThemedText>
               <ThemedText style={styles.aboutText}>
                 The vision of the Godly Brains is to help young people discover their{' '}
-                <ThemedText style={[styles.aboutText, { fontWeight: 800, color: theme.primary }]}>PURPOSE</ThemedText>, develop their{' '}
-                <ThemedText style={[styles.aboutText, { fontWeight: 800, color: theme.primary }]}>LEADERSHIP</ThemedText> potentials, and be
-                driven by biblical <ThemedText style={[styles.aboutText, { fontWeight: 800, color: theme.primary }]}>INTEGRITY</ThemedText>.
+                <ThemedText style={[styles.aboutText, { fontWeight: 800, color: theme.accent }]}>PURPOSE</ThemedText>, develop their{' '}
+                <ThemedText style={[styles.aboutText, { fontWeight: 800, color: theme.accent }]}>LEADERSHIP</ThemedText> potentials, and be
+                driven by biblical <ThemedText style={[styles.aboutText, { fontWeight: 800, color: theme.accent }]}>INTEGRITY</ThemedText>.
               </ThemedText>
               <ThemedText style={styles.aboutText}>
                 The Godly Brains is not a church or denomination, but serves as a Christian growth and resource center, a
@@ -284,8 +282,8 @@ const styles = StyleSheet.create({
   },
   wordInner: { padding: 22, gap: 12 },
   wordEyebrow: { color: '#F7D6EF', letterSpacing: 1.5, fontSize: 12 },
-  wordVerse: { color: '#fff', fontSize: 22, lineHeight: 33, fontFamily: 'serif', fontStyle: 'italic' },
-  wordRef: { color: '#F7D6EF', letterSpacing: 0.5 },
+  wordVerse: { color: '#fff', fontSize: 20, lineHeight: 32, fontFamily: Serif.italic, fontWeight: 400 },
+  wordRef: { color: Brand.lilac, letterSpacing: 0.5 },
   wordFooter: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 6 },
   readPill: { backgroundColor: '#fff', borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7 },
   statsRow: { flexDirection: 'row', gap: 10 },
@@ -296,8 +294,8 @@ const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   tile: { width: '48.5%', borderRadius: 18, padding: 16, gap: 4, borderTopWidth: 4 },
   about: { borderRadius: 20, padding: 18, gap: 10 },
-  tagline: { fontFamily: 'serif', fontStyle: 'italic', fontSize: 18, lineHeight: 26 },
-  aboutText: { fontSize: 15, lineHeight: 24 },
+  tagline: { fontFamily: Serif.italic, fontSize: 17, lineHeight: 26 },
+  aboutText: { fontSize: 15, lineHeight: 25, fontFamily: Serif.regular, fontWeight: 400 },
   featureIcon: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   footer: { alignItems: 'center', gap: 10, marginTop: 8 },
 });

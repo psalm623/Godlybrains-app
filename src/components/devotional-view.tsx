@@ -4,7 +4,7 @@ import { Alert, Pressable, StyleSheet, Switch, View } from 'react-native';
 import { Button, Field } from '@/components/form';
 import { chooseReportReason } from '@/components/report';
 import { ThemedText } from '@/components/themed-text';
-import { Brand } from '@/constants/theme';
+import { Brand, Serif } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import {
   useAddReflection,
@@ -28,7 +28,7 @@ export function DevotionalView({ devotional }: { devotional: Devotional }) {
   return (
     <View style={{ gap: 20 }}>
       <View style={{ gap: 4 }}>
-        <ThemedText type="smallBold" style={{ color: theme.primary, letterSpacing: 1.2 }}>
+        <ThemedText type="smallBold" style={{ color: theme.accent, letterSpacing: 1.2 }}>
           {date.toUpperCase()}
         </ThemedText>
         <ThemedText type="subtitle" style={{ fontSize: 30, lineHeight: 36, fontWeight: 800 }}>
@@ -50,17 +50,17 @@ export function DevotionalView({ devotional }: { devotional: Devotional }) {
       </View>
 
       {devotional.body.split(/\n{2,}/).map((para, i) => (
-        <ThemedText key={i} style={{ fontSize: 17, lineHeight: 27 }}>
+        <ThemedText key={i} style={{ fontSize: 16, lineHeight: 28, fontFamily: Serif.regular, fontWeight: 400 }}>
           {para}
         </ThemedText>
       ))}
 
       {devotional.prayer && (
         <View style={[styles.prayer, { backgroundColor: theme.primarySoft }]}>
-          <ThemedText type="smallBold" style={{ color: theme.primary, letterSpacing: 1 }}>
+          <ThemedText type="smallBold" style={{ color: theme.accent, letterSpacing: 1 }}>
             🙏  PRAYER
           </ThemedText>
-          <ThemedText style={{ fontSize: 17, lineHeight: 27, fontStyle: 'italic' }}>{devotional.prayer}</ThemedText>
+          <ThemedText style={{ fontSize: 16, lineHeight: 27, fontFamily: Serif.italic, fontWeight: 400 }}>{devotional.prayer}</ThemedText>
         </View>
       )}
 
@@ -194,7 +194,7 @@ function ReflectionCard({ r, onMenu, onAmen }: { r: Reflection; onMenu: () => vo
       {!r.is_private && !r.pending && (
         <View style={styles.cardFooter}>
           <Pressable onPress={onAmen} hitSlop={8} style={styles.amen}>
-            <ThemedText type="small" style={{ color: r.amened_by_me ? theme.primary : theme.textSecondary, fontWeight: r.amened_by_me ? 700 : 500 }}>
+            <ThemedText type="small" style={{ color: r.amened_by_me ? theme.accent : theme.textSecondary, fontWeight: r.amened_by_me ? 700 : 500 }}>
               🙏 Amen{r.amen_count ? ` · ${r.amen_count}` : ''}
             </ThemedText>
           </Pressable>
@@ -214,15 +214,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     borderRadius: 18,
     overflow: 'hidden',
-    shadowColor: '#61447C',
+    shadowColor: '#31005B',
     shadowOpacity: 0.3,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 6 },
     elevation: 4,
   },
   scriptureStripe: { width: 8 },
-  quoteMark: { color: '#E7B6DE', fontSize: 56, lineHeight: 56, height: 34, fontFamily: 'serif' },
-  scriptureText: { color: '#FFFFFF', fontSize: 20, lineHeight: 31, fontFamily: 'serif', fontStyle: 'italic' },
+  quoteMark: { color: Brand.lilac, fontSize: 56, lineHeight: 56, height: 34, fontFamily: Serif.bold },
+  scriptureText: { color: '#FFFFFF', fontSize: 19, lineHeight: 31, fontFamily: Serif.italic },
   prayer: { borderRadius: 16, padding: 18, gap: 8 },
   toggleRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   card: { borderRadius: 12, padding: 14, gap: 6 },

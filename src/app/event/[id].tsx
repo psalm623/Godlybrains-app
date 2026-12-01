@@ -2,6 +2,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Alert, Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/form';
+import { BrandShapes } from '@/components/brand';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Brand } from '@/constants/theme';
@@ -64,10 +65,8 @@ export default function EventScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         {/* Hero */}
         <View style={styles.hero}>
-          <View style={[StyleSheet.absoluteFill, { flexDirection: 'row' }]}>
-            <View style={{ flex: 1, backgroundColor: Brand.magenta }} />
-            <View style={{ flex: 1.6, backgroundColor: Brand.purple }} />
-          </View>
+          <View style={[StyleSheet.absoluteFill, { backgroundColor: Brand.purple }]} />
+          <BrandShapes size={150} opacity={0.14} style={{ position: 'absolute', right: -30, top: -24 }} />
           <View style={{ padding: 22, gap: 8 }}>
             <ThemedText type="smallBold" style={styles.eyebrow}>
               {event.cancelled ? '❌ CANCELLED' : live ? '🔴 HAPPENING NOW' : ended ? 'PAST EVENT' : '📅 UPCOMING EVENT'}

@@ -49,7 +49,8 @@ export function Button({
   const theme = useTheme();
   const filled = variant === 'primary' || variant === 'secondary';
   const fill = variant === 'primary' ? theme.primary : variant === 'secondary' ? theme.secondary : 'transparent';
-  const textColor = filled ? theme.onPrimary : variant === 'outline' ? theme.primary : theme.secondary;
+  const textColor =
+    variant === 'primary' ? theme.onPrimary : variant === 'secondary' ? theme.onSecondary : variant === 'outline' ? theme.accent : theme.secondary;
   return (
     <Pressable
       onPress={onPress}
@@ -76,7 +77,7 @@ const styles = StyleSheet.create({
   input: { borderRadius: 14, paddingHorizontal: 16, paddingVertical: 14, fontSize: 16, borderWidth: 1.5 },
   button: { borderRadius: 14, paddingVertical: 15, paddingHorizontal: 18, alignItems: 'center', justifyContent: 'center' },
   shadow: {
-    shadowColor: '#61447C',
+    shadowColor: '#31005B',
     shadowOpacity: 0.25,
     shadowRadius: 8,
     shadowOffset: { width: 0, height: 4 },

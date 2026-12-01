@@ -223,7 +223,7 @@ function Room({ eventId, isHost }: { eventId: string; isHost: boolean }) {
           onPress={toggleMic}
           style={[styles.mic, { backgroundColor: isMicrophoneEnabled ? Brand.magenta : theme.background, borderColor: Brand.magenta }]}>
           <ThemedText style={{ fontSize: 30 }}>{isMicrophoneEnabled ? '🎙️' : '🔇'}</ThemedText>
-          <ThemedText type="smallBold" style={{ color: isMicrophoneEnabled ? '#fff' : Brand.magenta, fontSize: 12 }}>
+          <ThemedText type="smallBold" style={{ color: isMicrophoneEnabled ? Brand.purple : Brand.magenta, fontSize: 12 }}>
             {isMicrophoneEnabled ? 'Mute' : 'Unmute'}
           </ThemedText>
         </Pressable>

@@ -7,37 +7,56 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
-/** Godly Brains brand colours, sampled from the logo. */
+/** Godly Brains brand colours (GB Brand Guidelines 2026, section 03). */
 export const Brand = {
-  magenta: '#A53694',
-  purple: '#61447C',
-  ink: '#2F2F2F', // tagline text
-  mark: '#31005B', // GB logo mark
+  // Primary
+  purple: '#31005B', // Royal Purple
+  magenta: '#F4ACFF', // Candy Lilac (name kept for existing code)
+  lilac: '#F4ACFF',
+  // Secondary
+  charcoal: '#2D2D2D',
+  blush: '#FDEEFF', // Blush Mist
+  ink: '#2D2D2D',
+  mark: '#31005B',
 } as const;
+
+/** Merriweather (secondary typeface): scripture, devotionals, long-form and pull quotes. */
+export const Serif = {
+  regular: 'Merriweather_400Regular',
+  bold: 'Merriweather_700Bold',
+  italic: 'Merriweather_400Regular_Italic',
+} as const;
+
+/** Helvetica Neue (primary typeface) ships with iOS; Android falls back to its system sans. */
+export const Sans = Platform.select({ ios: 'Helvetica Neue', default: undefined });
 
 export const Colors = {
   light: {
-    text: '#241A2B',
-    background: '#FCFAFD',
-    backgroundElement: '#F3ECF5',
-    backgroundSelected: '#E8DAEE',
-    textSecondary: '#6E6178',
-    primary: Brand.magenta,
+    text: Brand.charcoal,
+    background: Brand.blush,
+    backgroundElement: '#FFFFFF',
+    backgroundSelected: '#F6D9FB',
+    textSecondary: '#5E5468',
+    primary: Brand.lilac, // fills: buttons, chips, selected states
+    accent: Brand.purple, // accent text & icons on light backgrounds
     secondary: Brand.purple,
-    onPrimary: '#FFFFFF',
-    primarySoft: '#F6E4F2', // tinted surfaces, selected chips
+    onSecondary: '#FFFFFF',
+    onPrimary: Brand.purple,
+    primarySoft: '#F9D6FF',
     danger: '#C62D3A',
   },
   dark: {
-    text: '#F7F1F9',
-    background: '#151018',
-    backgroundElement: '#221A27',
-    backgroundSelected: '#33263B',
-    textSecondary: '#B9ADC2',
-    primary: '#D267C0', // lifted for contrast on dark backgrounds
-    secondary: '#A487C4',
-    onPrimary: '#FFFFFF',
-    primarySoft: '#3A2140',
+    text: Brand.blush,
+    background: '#1A0033', // deep Royal Purple
+    backgroundElement: '#2A0A4A',
+    backgroundSelected: '#3C1764',
+    textSecondary: '#CDB8DD',
+    primary: Brand.lilac,
+    accent: Brand.lilac,
+    secondary: Brand.lilac,
+    onSecondary: Brand.purple,
+    onPrimary: Brand.purple,
+    primarySoft: '#3C1764',
     danger: '#FF6B76',
   },
 } as const;

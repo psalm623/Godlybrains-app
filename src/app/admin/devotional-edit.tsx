@@ -111,7 +111,7 @@ export default function EditDevotional() {
             <Switch
               value={chapterOnly}
               onValueChange={setChapterOnly}
-              trackColor={{ true: '#A53694', false: '#E8DAEE' }}
+              trackColor={{ true: '#F4ACFF', false: '#E8DAEE' }}
               thumbColor="#FFFFFF"
             />
           </View>

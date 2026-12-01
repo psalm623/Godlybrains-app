@@ -49,7 +49,7 @@ export default function AdminBooks() {
                 <Tag text={item.visibility === 'all' ? 'All chapters' : `${item.chapter_ids.length} chapter(s)`} />
               </View>
             </View>
-            <ThemedText style={{ color: theme.primary, fontSize: 22 }}>›</ThemedText>
+            <ThemedText style={{ color: theme.accent, fontSize: 22 }}>›</ThemedText>
           </Pressable>
         )}
       />
