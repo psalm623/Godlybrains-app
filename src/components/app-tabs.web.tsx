@@ -30,8 +30,8 @@ export default function AppTabs() {
           <TabTrigger name="community" href="/community" asChild>
             <TabButton>Community</TabButton>
           </TabTrigger>
-          <TabTrigger name="progress" href="/progress" asChild>
-            <TabButton>Progress</TabButton>
+          <TabTrigger name="resources" href="/resources" asChild>
+            <TabButton>Resources</TabButton>
           </TabTrigger>
           <TabTrigger name="profile" href="/profile" asChild>
             <TabButton>Profile</TabButton>

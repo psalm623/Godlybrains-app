@@ -23,7 +23,10 @@ export default function EventScreen() {
   const { data: event, isPending } = useEvent(id);
   const rsvp = useRsvp(session?.user.id);
   const book = useBooks().data?.find((b) => b.id === event?.book_id);
-  const isLeader = profile?.role === 'admin' || profile?.role === 'chapter_admin';
+  // Super admins edit any event; chapter admins only their own chapter's events.
+  const canEdit =
+    profile?.role === 'admin' ||
+    (profile?.role === 'chapter_admin' && !!event?.chapter_id && event.chapter_id === profile.chapter_id);
 
   if (!event) {
     return (
@@ -49,7 +52,7 @@ export default function EventScreen() {
       <Stack.Screen
         options={{
           title: '',
-          headerRight: isLeader
+          headerRight: canEdit
             ? () => (
                 <Pressable onPress={() => router.push({ pathname: '/admin/event-edit', params: { id: event.id } })} hitSlop={8}>
                   <ThemedText type="linkPrimary">Edit</ThemedText>

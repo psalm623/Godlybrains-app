@@ -69,6 +69,8 @@ function RootNavigator() {
         <Stack.Screen name="room/[id]" options={{ headerShown: false, gestureEnabled: false }} />
         <Stack.Screen name="admin/books" options={{ headerShown: true, title: 'Manage books' }} />
         <Stack.Screen name="admin/book-edit" options={{ headerShown: true, presentation: 'modal' }} />
+        <Stack.Screen name="admin/resource-edit" options={{ headerShown: true, presentation: 'modal' }} />
+        <Stack.Screen name="admin/members" options={{ headerShown: true, title: 'Members' }} />
         <Stack.Screen name="board/[id]" options={{ headerShown: true, title: '' }} />
         <Stack.Screen name="thread/[id]" options={{ headerShown: true, title: '' }} />
         <Stack.Screen name="thread-new" options={{ headerShown: true, title: 'New thread', presentation: 'modal' }} />

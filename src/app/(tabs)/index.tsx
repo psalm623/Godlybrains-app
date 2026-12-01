@@ -168,16 +168,26 @@ export default function Home() {
               <Tile icon="💬" title="Community" text="Discuss & pray together" onPress={() => router.push('/community')} tint={Brand.purple} />
               <Tile icon="📅" title="Events" text="Meetings & book reviews" onPress={() => router.push('/events')} tint={Brand.purple} />
               <Tile icon="🔥" title="Progress" text="Streaks & badges" onPress={() => router.push('/progress')} tint={Brand.magenta} />
+              <Tile icon="🛒" title="Resource Centre" text="Godly Brains books to order" onPress={() => router.push('/resources')} tint={Brand.purple} />
+              <Tile icon="☀️" title="Devotionals" text="Past daily readings" onPress={() => router.push('/devotionals')} tint={Brand.magenta} />
             </View>
           </Section>
 
           {/* About */}
           <Section title="About Godly Brains">
             <View style={[styles.about, { backgroundColor: theme.backgroundElement }]}>
-              <ThemedText style={[styles.tagline, { color: theme.secondary }]}>…molding lives; making global impact</ThemedText>
+              <ThemedText style={[styles.tagline, { color: theme.secondary }]}>Molding lives, making global impact…</ThemedText>
               <ThemedText style={styles.aboutText}>
-                Godly Brains brings students together around good books and God’s Word. Read with your campus
-                chapter, reflect on a daily devotional, and grow in faith and understanding, one page at a time.
+                The vision of the Godly Brains is to help young people discover their{' '}
+                <ThemedText style={[styles.aboutText, { fontWeight: 800, color: theme.primary }]}>PURPOSE</ThemedText>, develop their{' '}
+                <ThemedText style={[styles.aboutText, { fontWeight: 800, color: theme.primary }]}>LEADERSHIP</ThemedText> potentials, and be
+                driven by biblical <ThemedText style={[styles.aboutText, { fontWeight: 800, color: theme.primary }]}>INTEGRITY</ThemedText>.
+              </ThemedText>
+              <ThemedText style={styles.aboutText}>
+                The Godly Brains is not a church or denomination, but serves as a Christian growth and resource center, a
+                charismatic teaching fellowship, and an international outreach center which provides regular training
+                opportunity for people of all races, tribes and colors, thereby fulfilling the great commission mandate of
+                our Lord.
               </ThemedText>
               <View style={{ gap: 12, marginTop: 4 }}>
                 <Feature icon="📚" title="Read anywhere" text="Download books once and read offline, with your place saved." />

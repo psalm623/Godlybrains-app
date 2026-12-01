@@ -42,7 +42,7 @@ export default function Profile() {
             {isLeader && (
               <View style={[styles.badge, { backgroundColor: theme.primary }]}>
                 <ThemedText type="smallBold" style={{ color: theme.onPrimary, fontSize: 12 }}>
-                  {profile?.role === 'admin' ? 'ADMIN' : 'CHAPTER LEADER'}
+                  {profile?.role === 'admin' ? 'SUPER ADMIN' : 'CHAPTER ADMIN'}
                 </ThemedText>
               </View>
             )}
@@ -70,14 +70,22 @@ export default function Profile() {
                 LEADER TOOLS
               </ThemedText>
               {profile?.role === 'admin' && (
-                <Button variant="secondary" title="📚  Manage books" onPress={() => router.push('/admin/books')} />
+                <>
+                  <Button variant="secondary" title="📚  Manage books" onPress={() => router.push('/admin/books')} />
+                  <Button variant="secondary" title="☀️  Manage devotionals" onPress={() => router.push('/admin/devotionals')} />
+                </>
               )}
-              <Button variant="secondary" title="Manage devotionals" onPress={() => router.push('/admin/devotionals')} />
               <Button variant="secondary" title="📅  New event" onPress={() => router.push('/admin/event-edit')} />
+              <Button
+                variant="secondary"
+                title={profile?.role === 'admin' ? '👥  All members' : '👥  My chapter members'}
+                onPress={() => router.push('/admin/members')}
+              />
               <Button variant="outline" title="Review reports" onPress={() => router.push('/admin/reports')} />
             </View>
           )}
 
+          <Button variant="outline" title="🔥  My progress & badges" onPress={() => router.push('/progress')} />
           <Button variant="outline" title="🔔  Notification settings" onPress={() => router.push('/settings')} />
           <Button variant="ghost" title="Sign out" onPress={signOut} />
 

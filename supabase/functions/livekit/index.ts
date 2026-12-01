@@ -46,7 +46,7 @@ Deno.serve(async (req) => {
   const isHost =
     profile?.role === 'admin' ||
     event.created_by === user.id ||
-    (profile?.role === 'chapter_admin' && (!event.chapter_id || event.chapter_id === profile.chapter_id));
+    (profile?.role === 'chapter_admin' && !!event.chapter_id && event.chapter_id === profile.chapter_id);
   const room = `event-${event.id}`;
 
   if (action === 'token') {
