@@ -1,20 +1,39 @@
 import { Image } from 'expo-image';
-import { StyleSheet, View, type ViewStyle } from 'react-native';
+import { StyleSheet, useColorScheme, View, type ViewStyle } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { Brand } from '@/constants/theme';
 
-const LOGO_RATIO = 625 / 519;
+const MARK_RATIO = 4984 / 3024;
 
-/** The full Godly Brains logo (with tagline). */
-export function Logo({ width = 220 }: { width?: number }) {
+/** The Godly Brains "GB" mark with the tagline underneath. */
+export function Logo({ width = 220, tagline = true }: { width?: number; tagline?: boolean }) {
+  const dark = useColorScheme() === 'dark';
   return (
-    <Image
-      source={require('@/assets/images/logo.png')}
-      style={{ width, height: width / LOGO_RATIO }}
-      contentFit="contain"
-      accessibilityLabel="Godly Brains: molding lives, making global impact"
-    />
+    <View
+      style={{ width, alignItems: 'center', gap: width * 0.05 }}
+      accessible
+      accessibilityLabel="Godly Brains: molding lives, making global impact">
+      <Image
+        source={dark ? require('@/assets/images/logo-mark-white.png') : require('@/assets/images/logo-mark.png')}
+        style={{ width, height: width / MARK_RATIO }}
+        contentFit="contain"
+      />
+      {tagline && (
+        <ThemedText
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          style={{
+            fontSize: Math.max(8, width * 0.085),
+            lineHeight: Math.max(10, width * 0.11),
+            fontStyle: 'italic',
+            fontWeight: 600,
+            color: dark ? '#E9DDF5' : Brand.mark,
+          }}>
+          Molding lives, making global impact
+        </ThemedText>
+      )}
+    </View>
   );
 }
 

@@ -33,7 +33,7 @@ export function AnimatedSplashOverlay() {
     },
   });
 
-  const image = <Image style={styles.splashLogo} source={require('@/assets/images/logo.png')} contentFit="contain" />;
+  const image = <Image style={styles.splashLogo} source={require('@/assets/images/logo-mark.png')} contentFit="contain" />;
 
   return animate ? (
     <Animated.View
@@ -111,7 +111,7 @@ export function AnimatedIcon() {
 }
 
 const styles = StyleSheet.create({
-  splashLogo: { width: 220, height: 220 / (625 / 519) },
+  splashLogo: { width: 220, height: 220 / (4984 / 3024) },
   imageContainer: {
     justifyContent: 'center',
     alignItems: 'center',

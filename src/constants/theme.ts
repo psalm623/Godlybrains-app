@@ -12,6 +12,7 @@ export const Brand = {
   magenta: '#A53694',
   purple: '#61447C',
   ink: '#2F2F2F', // tagline text
+  mark: '#31005B', // GB logo mark
 } as const;
 
 export const Colors = {
