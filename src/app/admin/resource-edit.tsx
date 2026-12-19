@@ -1,4 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
+import { Image } from 'expo-image';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useRef, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
@@ -8,7 +9,7 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { useTheme } from '@/hooks/use-theme';
 import { formatSize, pickFile, type PickedFile } from '@/lib/admin-books';
-import { BOOKHUB_URL, deleteResourceBook, saveResourceBook, useResourceBooks } from '@/lib/resources';
+import { BOOKHUB_URL, deleteResourceBook, isCoverLink, saveResourceBook, useResourceBooks } from '@/lib/resources';
 
 export default function EditResource() {
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -24,6 +25,8 @@ export default function EditResource() {
   const [sortOrder, setSortOrder] = useState(String(existing?.sort_order ?? 0));
   const [published, setPublished] = useState(existing?.is_published ?? true);
   const [cover, setCover] = useState<PickedFile | null>(null);
+  const [coverMode, setCoverMode] = useState<'upload' | 'link'>(isCoverLink(existing?.cover_path) ? 'link' : 'upload');
+  const [coverUrl, setCoverUrl] = useState(isCoverLink(existing?.cover_path) ? existing.cover_path : '');
   const [busy, setBusy] = useState(false);
   const picking = useRef(false);
 
@@ -44,6 +47,8 @@ export default function EditResource() {
     if (!title.trim()) return Alert.alert('Add the book’s title.');
     if (orderUrl.trim() && !/^https:\/\//i.test(orderUrl.trim()))
       return Alert.alert('The order link must start with https://');
+    if (coverMode === 'link' && coverUrl.trim() && !isCoverLink(coverUrl.trim()))
+      return Alert.alert('The cover image link must start with https://');
     setBusy(true);
     try {
       await saveResourceBook(
@@ -55,7 +60,8 @@ export default function EditResource() {
           order_url: orderUrl,
           sort_order: parseInt(sortOrder, 10) || 0,
           is_published: published,
-          cover,
+          cover: coverMode === 'upload' ? cover : null,
+          coverUrl: coverMode === 'link' ? coverUrl : undefined,
         },
         existing,
       );
@@ -113,19 +119,40 @@ export default function EditResource() {
         </ThemedText>
 
         <Label text="Cover image (optional)" />
+        <View style={styles.modes}>
+          {(['upload', 'link'] as const).map((m) => (
+            <Pressable
+              key={m}
+              onPress={() => setCoverMode(m)}
+              style={[styles.mode, { backgroundColor: coverMode === m ? theme.primary : theme.backgroundElement }]}>
+              <ThemedText type="smallBold" style={{ color: coverMode === m ? theme.onPrimary : theme.text }}>
+                {m === 'upload' ? 'Upload image' : 'Use image link'}
+              </ThemedText>
+            </Pressable>
+          ))}
+        </View>
+        {coverMode === 'link' ? (
+          <>
+            <Field value={coverUrl} onChangeText={setCoverUrl} placeholder="https://…/cover.jpg" autoCapitalize="none" keyboardType="url" />
+            {isCoverLink(coverUrl.trim()) ? (
+              <Image source={{ uri: coverUrl.trim() }} style={styles.preview} contentFit="cover" />
+            ) : null}
+          </>
+        ) : (
         <Pressable
           onPress={chooseCover}
           style={[styles.pick, { borderColor: cover ? theme.primary : theme.backgroundSelected, backgroundColor: cover ? theme.primarySoft : theme.backgroundElement }]}>
           <ThemedText style={{ fontSize: 24 }}>🖼️</ThemedText>
           <View style={{ flex: 1 }}>
             <ThemedText type="smallBold" numberOfLines={1}>
-              {cover ? cover.name : existing?.cover_path ? 'Current cover (tap to replace)' : 'Choose a cover image'}
+              {cover ? cover.name : existing?.cover_path && !isCoverLink(existing.cover_path) ? 'Current cover (tap to replace)' : 'Choose a cover image'}
             </ThemedText>
             <ThemedText type="small" themeColor="textSecondary">
               {cover ? formatSize(cover.size) : 'JPG or PNG, up to 5 MB'}
             </ThemedText>
           </View>
         </Pressable>
+        )}
 
         <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
           <View style={styles.toggle}>
@@ -160,6 +187,9 @@ function Label({ text }: { text: string }) {
 }
 
 const styles = StyleSheet.create({
+  modes: { flexDirection: 'row', gap: 8 },
+  mode: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 999 },
+  preview: { width: 120, height: 170, borderRadius: 10, alignSelf: 'center' },
   content: { padding: 16, gap: 6, paddingBottom: 64 },
   pick: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 14, borderWidth: 1.5, borderStyle: 'dashed', padding: 14 },
   card: { borderRadius: 16, paddingHorizontal: 16, paddingVertical: 4, marginTop: 12, marginBottom: 8 },

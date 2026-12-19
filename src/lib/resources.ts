@@ -47,13 +47,25 @@ export function useResourceBooks() {
   });
 }
 
-export const resourceCoverUrl = (b: Pick<ResourceBook, 'cover_path'>) =>
-  b.cover_path ? supabase.storage.from('covers').getPublicUrl(b.cover_path).data.publicUrl : null;
+/** cover_path holds either a file in the covers bucket or an external https:// image link. */
+export const isCoverLink = (p: string | null | undefined): p is string => !!p && /^https:\/\//i.test(p);
 
-export type ResourceInput = Omit<ResourceBook, 'id' | 'cover_path'> & { cover: PickedFile | null };
+export const resourceCoverUrl = (b: Pick<ResourceBook, 'cover_path'>) =>
+  !b.cover_path ? null : isCoverLink(b.cover_path) ? b.cover_path : supabase.storage.from('covers').getPublicUrl(b.cover_path).data.publicUrl;
+
+const removeStoredCover = async (p: string | null | undefined) => {
+  if (p && !isCoverLink(p)) await supabase.storage.from('covers').remove([p]);
+};
+
+export type ResourceInput = Omit<ResourceBook, 'id' | 'cover_path'> & {
+  cover: PickedFile | null;
+  /** https:// image link; used when no file is picked. '' clears a previous link. */
+  coverUrl?: string;
+};
 
 export async function saveResourceBook(input: ResourceInput, existing?: ResourceBook) {
-  let cover_path: string | undefined;
+  let cover_path: string | null | undefined;
+  let uploaded: string | undefined;
   if (input.cover) {
     const ext = input.cover.mimeType === 'image/png' ? 'png' : input.cover.mimeType === 'image/webp' ? 'webp' : 'jpg';
     cover_path = `resource-${uuid()}.${ext}`;
@@ -62,6 +74,11 @@ export async function saveResourceBook(input: ResourceInput, existing?: Resource
       .from('covers')
       .upload(cover_path, bytes, { contentType: input.cover.mimeType ?? 'image/jpeg', upsert: false });
     if (error) throw error;
+    uploaded = cover_path;
+  } else if (input.coverUrl !== undefined) {
+    const link = input.coverUrl.trim();
+    if (link) cover_path = link;
+    else if (isCoverLink(existing?.cover_path)) cover_path = null;
   }
   const row = {
     title: input.title.trim(),
@@ -71,20 +88,20 @@ export async function saveResourceBook(input: ResourceInput, existing?: Resource
     order_url: input.order_url?.trim() || null,
     sort_order: input.sort_order,
     is_published: input.is_published,
-    ...(cover_path ? { cover_path } : {}),
+    ...(cover_path !== undefined ? { cover_path } : {}),
   };
   const { error } = existing
     ? await supabase.from('resource_books').update(row).eq('id', existing.id)
     : await supabase.from('resource_books').insert(row);
   if (error) {
-    if (cover_path) await supabase.storage.from('covers').remove([cover_path]);
+    await removeStoredCover(uploaded);
     throw error;
   }
-  if (existing?.cover_path && cover_path) await supabase.storage.from('covers').remove([existing.cover_path]);
+  if (cover_path !== undefined && existing?.cover_path !== cover_path) await removeStoredCover(existing?.cover_path);
 }
 
 export async function deleteResourceBook(b: ResourceBook) {
   const { error } = await supabase.from('resource_books').delete().eq('id', b.id);
   if (error) throw error;
-  if (b.cover_path) await supabase.storage.from('covers').remove([b.cover_path]);
+  await removeStoredCover(b.cover_path);
 }
