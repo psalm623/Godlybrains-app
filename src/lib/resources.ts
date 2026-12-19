@@ -7,6 +7,12 @@ import { supabase } from '@/lib/supabase';
 import type { PickedFile } from '@/lib/admin-books';
 import { File } from 'expo-file-system';
 
+export const PRIVACY_URL = 'https://psalm623.github.io/godly-brains/privacy/';
+
+export function openPrivacyPolicy() {
+  WebBrowser.openBrowserAsync(PRIVACY_URL).catch(() => Linking.openURL(PRIVACY_URL));
+}
+
 export const BOOKHUB_URL = 'https://godlybrainsministries.org.ng/bookhub';
 
 export function openOrderLink(url?: string | null) {

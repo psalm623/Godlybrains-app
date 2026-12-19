@@ -82,6 +82,7 @@ function RootNavigator() {
         <Stack.Screen name="admin/book-edit" options={{ headerShown: true, presentation: 'modal' }} />
         <Stack.Screen name="admin/resource-edit" options={{ headerShown: true, presentation: 'modal' }} />
         <Stack.Screen name="progress" options={{ headerShown: true, title: '' }} />
+        <Stack.Screen name="delete-account" options={{ headerShown: true, title: 'Delete account' }} />
         <Stack.Screen name="admin/members" options={{ headerShown: true, title: 'Members' }} />
         <Stack.Screen name="board/[id]" options={{ headerShown: true, title: '' }} />
         <Stack.Screen name="thread/[id]" options={{ headerShown: true, title: '' }} />

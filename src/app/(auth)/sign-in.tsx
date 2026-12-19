@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, StyleSheet, View, ScrollView } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, Pressable, StyleSheet, View, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BrandBar, Logo } from '@/components/brand';
+import { openPrivacyPolicy } from '@/lib/resources';
 import { Button, Field } from '@/components/form';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -81,6 +82,11 @@ export default function SignIn() {
               title={mode === 'sign-in' ? 'New here? Create an account' : 'Have an account? Sign in'}
               onPress={() => setMode(mode === 'sign-in' ? 'sign-up' : 'sign-in')}
             />
+            <Pressable onPress={openPrivacyPolicy} hitSlop={8} style={{ alignSelf: 'center', marginTop: 4 }}>
+              <ThemedText type="small" themeColor="textSecondary" style={{ textDecorationLine: 'underline' }}>
+                {mode === 'sign-up' ? 'By creating an account you agree to our Privacy Policy' : 'Privacy Policy'}
+              </ThemedText>
+            </Pressable>
           </View>
         </ScrollView>
         </KeyboardAvoidingView>

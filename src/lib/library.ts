@@ -83,6 +83,13 @@ export async function downloadBook(book: Book) {
   return file;
 }
 
+/** Delete every downloaded book (used when an account is deleted). */
+export function removeAllDownloads() {
+  const dir = booksDir();
+  if (dir.exists) dir.delete();
+  emit();
+}
+
 export async function removeDownload(book: Pick<Book, 'id' | 'format'>) {
   const f = bookFile(book);
   if (f.exists) f.delete();

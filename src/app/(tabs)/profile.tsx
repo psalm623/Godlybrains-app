@@ -9,6 +9,7 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { useTheme } from '@/hooks/use-theme';
 import { supabase, type Chapter } from '@/lib/supabase';
+import { openPrivacyPolicy } from '@/lib/resources';
 import { useAuth } from '@/providers/auth-provider';
 
 export default function Profile() {
@@ -88,6 +89,8 @@ export default function Profile() {
           <Button variant="outline" title="🔥  My progress & badges" onPress={() => router.push('/progress')} />
           <Button variant="outline" title="🔔  Notification settings" onPress={() => router.push('/settings')} />
           <Button variant="ghost" title="Sign out" onPress={signOut} />
+          <Button variant="ghost" title="Privacy policy" onPress={openPrivacyPolicy} />
+          <Button variant="ghost" title="Delete account" onPress={() => router.push('/delete-account')} />
 
           <View style={styles.footer}>
             <BrandBar style={{ width: 80 }} />

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete your Godly Brains account</title>
+<meta name="description" content="Request deletion of your Godly Brains app account and its data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital@0;1&family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#31005B;--lilac:#F4ACFF;--blush:#FDEEFF;--ink:#2D2D2D;--muted:#5E5468;--danger:#B3261E;--card:#fff;--line:#EED3F3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--blush);color:var(--ink);font:400 16px/1.6 "Public Sans","Helvetica Neue",system-ui,sans-serif;padding:0 16px}
+main{max-width:560px;margin:0 auto;padding:40px 0 64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--purple);margin-bottom:28px}
+.brand i{width:28px;height:28px;border-radius:8px;background:var(--purple);display:grid;place-items:center;color:var(--lilac);font-style:normal;font-size:13px}
+h1{font-size:30px;line-height:1.15;margin:0 0 12px;color:var(--ink)}
+p{margin:0 0 14px}.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:22px 0}
+ul{margin:8px 0 0;padding-left:1.2em}li{margin:4px 0}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+input:focus{outline:none;border-color:var(--purple)}
+button{width:100%;margin-top:18px;font:700 15px "Public Sans",sans-serif;padding:14px;border-radius:12px;border:0;cursor:pointer;background:var(--purple);color:#fff}
+button.danger{background:var(--danger)}
+button.link{background:none;color:var(--purple);margin-top:8px}
+button:disabled{opacity:.55;cursor:default}
+.msg{margin-top:14px;font-weight:600}.msg.err{color:var(--danger)}.msg.ok{color:var(--purple)}
+.quote{font:italic 15px/1.6 Merriweather,Georgia,serif;color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><i>GB</i>Godly Brains</div>
+  <h1>Delete your Godly Brains account</h1>
+  <p class="muted">You can delete your account inside the app (Profile → Delete account), or here on the web. Deleting your account permanently removes:</p>
+  <div class="card" style="margin-top:0">
+    <ul>
+      <li>Your profile, name and email address</li>
+      <li>Your reading progress, bookmarks, streaks and badges</li>
+      <li>Your devotional reflections, forum posts, replies and reactions</li>
+      <li>Your event RSVPs, notification settings and device push tokens</li>
+    </ul>
+    <p class="muted" style="margin:12px 0 0;font-size:14px">Deletion is immediate and cannot be undone. Copies may remain only in routine encrypted backups until they are overwritten. Books, devotionals and events published by the ministry are not affected.</p>
+  </div>
+
+  <form id="signin" class="card">
+    <p style="margin:0"><b>Step 1.</b> Sign in to confirm it's your account.</p>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button type="submit" id="signinBtn">Sign in</button>
+    <p class="msg err" id="signinMsg" hidden></p>
+  </form>
+
+  <form id="confirm" class="card" hidden>
+    <p style="margin:0"><b>Step 2.</b> Signed in as <b id="who"></b>. Type <b>DELETE</b> to permanently delete this account.</p>
+    <label for="typed">Confirmation</label>
+    <input id="typed" autocomplete="off" autocapitalize="characters" placeholder="DELETE">
+    <button type="submit" class="danger" id="deleteBtn" disabled>Permanently delete my account</button>
+    <button type="button" class="link" id="cancelBtn">Cancel and sign out</button>
+    <p class="msg err" id="confirmMsg" hidden></p>
+  </form>
+
+  <div id="done" class="card" hidden>
+    <p class="msg ok" style="margin:0 0 8px">Your account has been deleted.</p>
+    <p class="muted" style="margin:0">All of your data has been removed. You can now uninstall the app.</p>
+  </div>
+
+  <p class="muted" style="font-size:14px">Forgot your password? Use "Forgot password" in the app first, or contact the Godly Brains Ministry at <a href="https://godlybrainsministries.org.ng" style="color:var(--purple)">godlybrainsministries.org.ng</a>.</p>
+  <p class="muted" style="font-size:14px">Read our <a href="https://psalm623.github.io/godly-brains/privacy/" style="color:var(--purple)">privacy policy</a>.</p>
+  <p class="quote">Molding lives, making global impact</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script>
+// The anon key is public by design: every permission is enforced on the server.
+const db = supabase.createClient('https://idwthuvjdlplavxrfayb.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlkd3RodXZqZGxwbGF2eHJmYXliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNDI1NTQsImV4cCI6MjExMTYxODU1NH0.7hfnMYdTTvGvNCyh6bmePRXFKjrppaoXiVBd_HJQbfQ', { auth: { persistSession: false } });
+const $ = (id) => document.getElementById(id);
+const show = (el, text) => { el.textContent = text; el.hidden = !text; };
+
+$('signin').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('signinBtn').disabled = true; show($('signinMsg'), '');
+  const { data, error } = await db.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
+  $('signinBtn').disabled = false;
+  if (error) return show($('signinMsg'), 'That email and password didn’t match an account.');
+  $('who').textContent = data.user.email;
+  $('signin').hidden = true; $('confirm').hidden = false; $('typed').focus();
+});
+$('typed').addEventListener('input', () => { $('deleteBtn').disabled = $('typed').value.trim().toUpperCase() !== 'DELETE'; });
+$('cancelBtn').addEventListener('click', async () => { await db.auth.signOut(); location.reload(); });
+$('confirm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!confirm('Permanently delete this account? This cannot be undone.')) return;
+  $('deleteBtn').disabled = true; show($('confirmMsg'), '');
+  const { error } = await db.functions.invoke('delete-account', { body: {} });
+  if (error) {
+    let code; try { code = (await error.context.json()).error; } catch {}
+    $('deleteBtn').disabled = false;
+    return show($('confirmMsg'), code === 'last_admin'
+      ? 'This is the only super admin account. Make someone else a super admin in the app first.'
+      : 'Something went wrong. Please try again.');
+  }
+  await db.auth.signOut().catch(() => {});
+  $('confirm').hidden = true; $('done').hidden = false;
+});
+</script>
+</body>
+</html>

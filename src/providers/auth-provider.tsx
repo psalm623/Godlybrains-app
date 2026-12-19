@@ -2,6 +2,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { Session } from '@supabase/supabase-js';
 import { createContext, useCallback, useContext, useEffect, useState, type PropsWithChildren } from 'react';
 
+import * as Notifications from 'expo-notifications';
+
+import { removeAllDownloads } from '@/lib/library';
 import { unregisterPush } from '@/lib/notifications';
 import { queryClient } from '@/lib/query';
 import { getStoredSession, supabase, type Profile } from '@/lib/supabase';
@@ -12,6 +15,8 @@ type AuthState = {
   loading: boolean;
   refreshProfile: () => Promise<void>;
   signOut: () => Promise<void>;
+  /** Permanently delete the account on the server, then wipe this device. Throws with a readable message. */
+  deleteAccount: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthState | null>(null);
@@ -103,6 +108,26 @@ export function AuthProvider({ children }: PropsWithChildren) {
       await unregisterPush().catch(() => {}); // while still signed in, so RLS lets us delete it
       await supabase.auth.signOut();
       queryClient.clear(); // don't show the previous user's catalog to the next one
+    },
+    deleteAccount: async () => {
+      const { error } = await supabase.functions.invoke('delete-account', { body: {} });
+      if (error) {
+        let code: string | undefined;
+        try {
+          code = (await (error as { context?: Response }).context?.json())?.error;
+        } catch {}
+        if (code === 'last_admin')
+          throw new Error('You are the only super admin. Make someone else a super admin before deleting your account.');
+        throw new Error('Couldn’t delete your account. Check your connection and try again.');
+      }
+      // The account is gone on the server; now clear everything this device kept.
+      await Notifications.cancelAllScheduledNotificationsAsync().catch(() => {});
+      try {
+        removeAllDownloads();
+      } catch {}
+      await AsyncStorage.clear().catch(() => {});
+      queryClient.clear();
+      await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
     },
   };
 
