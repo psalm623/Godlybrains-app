@@ -74,6 +74,7 @@ export default function Profile() {
                 <>
                   <Button variant="secondary" title="📚  Manage books" onPress={() => router.push('/admin/books')} />
                   <Button variant="secondary" title="☀️  Manage devotionals" onPress={() => router.push('/admin/devotionals')} />
+                  <Button variant="secondary" title="🏫  Manage chapters" onPress={() => router.push('/admin/chapters')} />
                 </>
               )}
               <Button variant="secondary" title="📅  New event" onPress={() => router.push('/admin/event-edit')} />
