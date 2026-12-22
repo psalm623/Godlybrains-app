@@ -10,7 +10,8 @@
     "ios": {
       "icon": "./assets/images/icon.png",
       "infoPlist": {
-        "NSMicrophoneUsageDescription": "Godly Brains uses the microphone so you can speak in live audio rooms."
+        "NSMicrophoneUsageDescription": "Godly Brains uses the microphone so you can speak in live audio rooms.",
+        "ITSAppUsesNonExemptEncryption": false
       },
       "bundleIdentifier": "org.godlybrains.app",
       "bitcode": false
